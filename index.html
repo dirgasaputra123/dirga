@@ -1,0 +1,191 @@
+Siap! Ini aku buatkan kode website yang interaktif, romantis, lucu, dan cocok banget buat tugas kelas X.
+ 
+Konsepnya: Ada boneka yang merengek minta dipencet tombol "YESS". Kalau belum dipencet, dia ngambek/merengek. Kalau sudah dipencet berkali-kali atau ditekan terus, dia bakal berguling-guling kegirangan! 💖🐻
+ 
+Kamu tinggal salin (copy) semua kode di bawah ini, lalu simpan dengan nama  index.html .
+ 
+html
+  
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd6e8 100%);
+            overflow: hidden;
+        }
+
+        .bear {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        /* Animasi Berguling-guling */
+        .bear-roll {
+            animation: rolling 0.8s linear infinite;
+        }
+
+        @keyframes rolling {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: floatUp 3s ease-in-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { 
+                opacity: 1; 
+                transform: translateY(0) scale(0.5); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: translateY(-200px) scale(1.2); 
+            }
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            box-shadow: 0 5px 0px #c93752, 0 10px 20px rgba(255, 77, 109, 0.4);
+            transition: all 0.1s;
+        }
+
+        .btn-yes:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0px #c93752, 0 5px 10px rgba(255, 77, 109, 0.4);
+        }
+
+        .speech-bubble {
+            background: white;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="text-center max-w-md w-full bg-white/70 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border-4 border-pink-200">
+        
+        <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-pink-600 mb-4">
+            Halo Sayang! ❤️
+        </h1>
+
+        <!-- Boneka -->
+        <div id="bearCharacter" class="text-[120px] my-6 bear">🧸</div>
+
+        <!-- Balon Kata -->
+        <div id="messageBox" class="speech-bubble p-5 mb-6 border-2 border-pink-300">
+            <p id="textMessage" class="text-gray-700 text-lg font-semibold">
+                Ayo pencet tombol YESS... plisss... 🥺👉👈
+            </p>
+        </div>
+
+        <!-- Tombol -->
+        <button id="yesButton" class="btn-yes text-white font-bold py-4 px-10 rounded-full text-xl w-full">
+            YESS! 💖
+        </button>
+
+        <p class="text-sm text-pink-500 mt-6 italic">Tekan tombolnya berkali-kali ya!</p>
+    </div>
+
+    <script>
+        const bear = document.getElementById('bearCharacter');
+        const text = document.getElementById('textMessage');
+        const btn = document.getElementById('yesButton');
+        let clickCount = 0;
+
+        // Kata-kata rengekan boneka
+        const messages = [
+            "Yahh... pencet lagi dong... 🥺",
+            "Aku sayang kamuuu... ❤️",
+            "Satu kali lagi yaaa... ✨",
+            "Makasihhh! Kamu terbaik! 🥰",
+            "Wahh! Berguling-guling deh! 🎉"
+        ];
+
+        btn.addEventListener('click', function(e) {
+            clickCount++;
+            
+            // Munculin hati terbang
+            createHeart(e.clientX, e.clientY);
+
+            if(clickCount === 1) {
+                text.innerHTML = "Wah! Suka deh! Lagi dong... 😍";
+                bear.style.transform = "scale(1.2)";
+            } 
+            else if(clickCount === 3) {
+                text.innerHTML = "Asyiiik! Semangat terus! 💃";
+                bear.style.transform = "scale(1.3) rotate(10deg)";
+            }
+            else if(clickCount >= 5) {
+                // Mulai berguling-guling
+                text.innerHTML = "YEAAAY! AKU BERGULING-GULING! 🥳🤩";
+                bear.classList.add('bear-roll');
+                
+                // Balik normal setelah 3 detik
+                setTimeout(() => {
+                    bear.classList.remove('bear-roll');
+                    clickCount = 0;
+                    text.innerHTML = "Hihi seru! Mau lagi? 😊";
+                }, 3000);
+            } 
+            else {
+                // Pesan random
+                text.innerHTML = messages[Math.floor(Math.random() * messages.length)];
+                bear.style.transform = `scale(${1 + (clickCount*0.05)}) rotate(${Math.random() * 20 -10}deg)`;
+            }
+        });
+
+        // Fungsi bikin hati terbang
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
+ 
+ 
+ 
+ 
+🎮 Cara Main:
+ 
+1. Awalnya: Boneka merengek minta pencet tombol.
+2. Dipencet 1x: Boneka senang, teks berubah.
+3. Dipencet terus: Boneka makin besar dan senang.
+4. Sudah dipencet 5x+: Boneka akan BERGULING-GULING dan banyak hati terbang!
+ 
+💡 Tips buat tugas sekolah:
+ 
+- Simpan file ini dengan nama  index.html 
+- Buka pakai Google Chrome / Browser
+- Tampilannya sudah responsif (bisa di HP atau Laptop)
+- Kodenya rapi dan mudah dijelaskan ke guru 😎
+ 
+Selamat mengerjakan tugasnya! Semoga dapat nilai 100 ya! ✨💯
